@@ -22,7 +22,7 @@ import {
   isPrimitiveOrNull,
   isNullOrUndefined,
   isArrayLike,
-  isIterable,
+  isIterable, isIterator,
   getPropertyValue,
   RESTRICTED_FUNCTION_PROPERTY,
   parseFunctionSignature,
@@ -71,6 +71,12 @@ test('isIterable', assert => {
 
   assert.false(isIterable(''));
   assert.true(isIterable('', true));
+});
+
+test('isIterator', assert => {
+  assert.true(isIterator({ next() {} }));
+  assert.false(isIterator({ next: 1 }));
+  assert.false(isIterator(null));
 });
 
 test('instanceType', assert => {
