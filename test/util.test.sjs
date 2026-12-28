@@ -73,7 +73,13 @@ test('isIterable', assert => {
   assert.true(isIterable('', true));
 });
 
-test('isIterator', assert => { assert.true(isIterator({ next() {} })); assert.false(isIterator({ next: 1 })); assert.false(isIterator(null)); }); test('instanceType', assert => {
+test('isIterator', assert => {
+  assert.true(isIterator({ next() {} }));
+  assert.false(isIterator({ next: 1 }));
+  assert.false(isIterator(null));
+});
+
+test('instanceType', assert => {
   assert.equal(instanceType(null), 'null');
   assert.equal(instanceType('string'), 'string');
   assert.equal(instanceType(1e3), 'number');
