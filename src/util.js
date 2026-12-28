@@ -161,7 +161,7 @@ export function isIterable(obj, includeStrings = false) {
  */
 export function isIterator(obj) {
   if (isNullOrUndefined(obj)) return false;
-  if ('function' === obj.next) return true;
+  if ('function' === typeof obj.next) return true;
   return false;
 }
 
